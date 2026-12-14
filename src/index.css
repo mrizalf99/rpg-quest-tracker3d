@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: "Nunito", sans-serif;
+    background-color: #fffdf7;
+    color: #1e293b;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: "Fredoka", sans-serif;
+  }
+}
+
+.duo-card {
+  background: #ffffff;
+  border: 2.5px solid #e2e8f0;
+  border-bottom-width: 6px;
+  border-radius: 24px;
+}
+
+.duo-card-night {
+  background: #1b213b;
+  border: 2.5px solid #2e3863;
+  border-bottom-width: 6px;
+  border-radius: 24px;
+  color: #f8fafc;
+}
+
+.duo-btn {
+  border-bottom-width: 5px;
+  transition:
+    transform 100ms ease,
+    border-bottom-width 100ms ease;
+}
+
+.duo-btn:active {
+  transform: translateY(3px);
+  border-bottom-width: 2px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes flameGlow {
+  0%,
+  100% {
+    transform: scale(1) rotate(-2deg);
+    filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.7));
+  }
+  50% {
+    transform: scale(1.14) rotate(2deg);
+    filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.95));
+  }
+}
+
+.streak-flame-lit {
+  animation: flameGlow 1.15s ease-in-out infinite;
+  transform-origin: bottom center;
+}
