@@ -9,7 +9,6 @@ export default function DailyAnalysisPanel({ hero, quests, habits, skills, darkM
   const totalXpToday = questXpToday + habitXpToday;
   const totalGoldToday = completedQuests.reduce((acc, q) => acc + q.gold, 0);
 
-  // Hitung XP hari ini per cabang skill
   const skillXpMap = {};
   completedQuests.forEach((q) => {
     skillXpMap[q.skillCode] = (skillXpMap[q.skillCode] || 0) + q.xp;
@@ -30,14 +29,12 @@ export default function DailyAnalysisPanel({ hero, quests, habits, skills, darkM
       };
     });
 
-  // Hitung skor produktivitas harian (%)
   const questScore = Math.min(1, completedQuests.length / 3);
   const habitScore = habits.length > 0 ? completedHabits.length / habits.length : 0;
   const dailyScorePercent = Math.round(((questScore + habitScore) / 2) * 100);
 
   const statusLabel = dailyScorePercent >= 80 ? "Luar Biasa!" : dailyScorePercent >= 50 ? "On Track!" : dailyScorePercent > 0 ? "Mulai Bergerak" : "Siap Memulai";
 
-  // Logika pembuatan kalimat analisa otomatis
   const generateAutoNarrative = () => {
     if (completedQuests.length === 0 && completedHabits.length === 0) {
       return "Belum ada quest atau habit yang dicentang hari ini. Selesaikan 1 quest atau 1 habit pertamamu untuk mulai menyalakan progres dan mengumpulkan XP!";
@@ -70,58 +67,55 @@ export default function DailyAnalysisPanel({ hero, quests, habits, skills, darkM
   };
 
   return (
-    <section className={`p-5 transition-colors ${darkMode ? "duo-card-night" : "duo-card"}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+    <section className={`p-4 sm:p-5 transition-colors ${darkMode ? "duo-card-night" : "duo-card"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div>
-          <span className="text-xs font-black uppercase tracking-wider text-violet-400">Auto Daily Report</span>
-          <h2 className={`text-xl font-bold flex items-center gap-2 ${darkMode ? "text-white" : "text-slate-800"}`}>
+          <span className="text-[11px] font-black uppercase tracking-wider text-violet-400">Auto Daily Report</span>
+          <h2 className={`text-lg sm:text-xl font-bold flex items-center gap-2 ${darkMode ? "text-white" : "text-slate-800"}`}>
             <BarChart3 className="w-5 h-5 text-violet-400" /> Analisa Harian Otomatis
           </h2>
         </div>
 
         <span className="px-3 py-1 rounded-full text-xs font-black bg-violet-500/20 text-violet-300 border border-violet-500/30">
-          Skor Hari Ini: {dailyScorePercent}% • {statusLabel}
+          Skor: {dailyScorePercent}% • {statusLabel}
         </span>
       </div>
 
-      {/* Ringkasan Naratif Otomatis */}
-      <div className={`p-4 rounded-2xl border-2 mb-4 ${darkMode ? "bg-indigo-950/60 border-indigo-500/40 text-indigo-100" : "bg-violet-50 border-violet-200 text-slate-700"}`}>
-        <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-violet-400 mb-1.5">
+      <div className={`p-3.5 rounded-2xl border-2 mb-4 ${darkMode ? "bg-indigo-950/60 border-indigo-500/40 text-indigo-100" : "bg-violet-50 border-violet-200 text-slate-700"}`}>
+        <div className="flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-violet-400 mb-1">
           <Sparkles className="w-4 h-4" /> Ringkasan Pencapaian Hari Ini
         </div>
-        <p className="text-sm font-bold leading-relaxed">{generateAutoNarrative()}</p>
+        <p className="text-xs sm:text-sm font-bold leading-relaxed">{generateAutoNarrative()}</p>
       </div>
 
-      {/* Kartu Metrik Otomatis */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-4">
         <div className={`p-3 rounded-2xl border-2 ${darkMode ? "bg-[#14192E] border-[#2E3863]" : "bg-slate-50 border-slate-200"}`}>
           <div className="text-[11px] font-extrabold text-slate-400">XP Hari Ini</div>
-          <div className="text-lg font-black text-sky-400 mt-0.5">+{totalXpToday} XP</div>
+          <div className="text-base sm:text-lg font-black text-sky-400 mt-0.5">+{totalXpToday} XP</div>
         </div>
 
         <div className={`p-3 rounded-2xl border-2 ${darkMode ? "bg-[#14192E] border-[#2E3863]" : "bg-slate-50 border-slate-200"}`}>
           <div className="text-[11px] font-extrabold text-slate-400">Gold Hari Ini</div>
-          <div className="text-lg font-black text-amber-400 mt-0.5">+{totalGoldToday}</div>
+          <div className="text-base sm:text-lg font-black text-amber-400 mt-0.5">+{totalGoldToday}</div>
         </div>
 
         <div className={`p-3 rounded-2xl border-2 ${darkMode ? "bg-[#14192E] border-[#2E3863]" : "bg-slate-50 border-slate-200"}`}>
           <div className="text-[11px] font-extrabold text-slate-400">Quest Selesai</div>
-          <div className="text-lg font-black text-emerald-400 mt-0.5">{completedQuests.length} Quest</div>
+          <div className="text-base sm:text-lg font-black text-emerald-400 mt-0.5">{completedQuests.length} Quest</div>
         </div>
 
         <div className={`p-3 rounded-2xl border-2 ${darkMode ? "bg-[#14192E] border-[#2E3863]" : "bg-slate-50 border-slate-200"}`}>
           <div className="text-[11px] font-extrabold text-slate-400">Streak Aktif</div>
-          <div className="text-lg font-black text-orange-400 mt-0.5 flex items-center gap-1">
+          <div className="text-base sm:text-lg font-black text-orange-400 mt-0.5 flex items-center gap-1">
             <Flame className="w-4 h-4 fill-amber-400" /> {hero.streakDays} Hari
           </div>
         </div>
       </div>
 
-      {/* Daftar Otomatis Yang Telah Dicapai Hari Ini */}
       <div className="space-y-3">
         <div className={`p-3.5 rounded-2xl border-2 ${darkMode ? "bg-[#14192E] border-[#2E3863]" : "bg-emerald-50/60 border-emerald-200"}`}>
           <div className="flex items-center gap-1.5 text-xs font-black uppercase text-emerald-400 mb-2">
-            <Trophy className="w-4 h-4" /> Daftar Pencapaian Otomatis ({completedQuests.length + completedHabits.length} Item)
+            <Trophy className="w-4 h-4" /> Yang Telah Dicapai ({completedQuests.length + completedHabits.length} Item)
           </div>
 
           {completedQuests.length === 0 && completedHabits.length === 0 ? (
@@ -150,11 +144,10 @@ export default function DailyAnalysisPanel({ hero, quests, habits, skills, darkM
           )}
         </div>
 
-        {/* Cabang Skill Terlatih Hari Ini */}
         {sortedActiveSkills.length > 0 && (
           <div className={`p-3.5 rounded-2xl border-2 ${darkMode ? "bg-[#14192E] border-[#2E3863]" : "bg-sky-50/60 border-sky-200"}`}>
             <div className="flex items-center gap-1.5 text-xs font-black uppercase text-sky-400 mb-2">
-              <Zap className="w-4 h-4" /> Cabang Skill yang Bertambah Hari Ini
+              <Zap className="w-4 h-4" /> Cabang Skill Terlatih Hari Ini
             </div>
             <div className="flex flex-wrap gap-2">
               {sortedActiveSkills.map((s) => (

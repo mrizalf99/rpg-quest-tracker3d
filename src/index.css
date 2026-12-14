@@ -1,10 +1,14 @@
 @import "tailwindcss";
 
 @layer base {
+  html,
   body {
     font-family: "Nunito", sans-serif;
     background-color: #fffdf7;
     color: #1e293b;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-x: none;
+    overscroll-behavior-y: contain;
   }
 
   h1,
@@ -15,31 +19,53 @@
   }
 }
 
+.swipe-zone {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.swipe-zone input,
+.swipe-zone textarea,
+.swipe-zone select {
+  user-select: text;
+}
+
 .duo-card {
   background: #ffffff;
-  border: 2.5px solid #e2e8f0;
-  border-bottom-width: 6px;
-  border-radius: 24px;
+  border: 2px solid #e2e8f0;
+  border-bottom-width: 5px;
+  border-radius: 22px;
 }
 
 .duo-card-night {
   background: #1b213b;
-  border: 2.5px solid #2e3863;
-  border-bottom-width: 6px;
-  border-radius: 24px;
+  border: 2px solid #2e3863;
+  border-bottom-width: 5px;
+  border-radius: 22px;
   color: #f8fafc;
 }
 
 .duo-btn {
-  border-bottom-width: 5px;
+  border-bottom-width: 4px;
   transition:
-    transform 100ms ease,
-    border-bottom-width 100ms ease;
+    transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-bottom-width 90ms ease,
+    filter 120ms ease;
+  will-change: transform;
 }
 
 .duo-btn:active {
-  transform: translateY(3px);
+  transform: translateY(2px) scale(0.97);
   border-bottom-width: 2px;
+}
+
+.tactile-press {
+  transition: transform 90ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.tactile-press:active {
+  transform: scale(0.98);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -50,19 +76,83 @@
   scrollbar-width: none;
 }
 
+@keyframes slideFromRight {
+  from {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideFromLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.slide-from-right {
+  animation: slideFromRight 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.slide-from-left {
+  animation: slideFromLeft 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+@keyframes mascotBob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+@keyframes mascotCelebrate {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  35% {
+    transform: translate3d(0, -8px, 0) scale(1.07);
+  }
+  70% {
+    transform: translate3d(0, -3px, 0) scale(1.03);
+  }
+}
+
+.mascot-idle {
+  animation: mascotBob 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mascot-celebrate {
+  animation: mascotCelebrate 0.65s ease-in-out 2;
+  will-change: transform;
+}
+
 @keyframes flameGlow {
   0%,
   100% {
     transform: scale(1) rotate(-2deg);
-    filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.7));
   }
   50% {
-    transform: scale(1.14) rotate(2deg);
-    filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.95));
+    transform: scale(1.12) rotate(2deg);
   }
 }
 
 .streak-flame-lit {
-  animation: flameGlow 1.15s ease-in-out infinite;
+  animation: flameGlow 1.2s ease-in-out infinite;
   transform-origin: bottom center;
+  will-change: transform;
 }

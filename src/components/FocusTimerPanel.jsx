@@ -1,5 +1,6 @@
 import { Pause, Play, RotateCcw, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
+import { triggerHaptic } from "../utils/haptics";
 
 export default function FocusTimerPanel({ darkMode }) {
   const [presetMinutes, setPresetMinutes] = useState(25);
@@ -9,12 +10,20 @@ export default function FocusTimerPanel({ darkMode }) {
   useEffect(() => {
     if (!isRunning) return;
     const timer = setInterval(() => {
-      setSecondsLeft((prev) => (prev > 0 ? prev - 1 : 0));
+      setSecondsLeft((prev) => {
+        if (prev <= 1) {
+          setIsRunning(false);
+          triggerHaptic("levelUp");
+          return 0;
+        }
+        return prev - 1;
+      });
     }, 1000);
     return () => clearInterval(timer);
   }, [isRunning]);
 
   const selectPreset = (mins) => {
+    triggerHaptic("tap");
     setIsRunning(false);
     setPresetMinutes(mins);
     setSecondsLeft(mins * 60);
@@ -32,16 +41,13 @@ export default function FocusTimerPanel({ darkMode }) {
         <Timer className="w-4 h-4" /> EVERY SECOND COUNTS!
       </div>
 
-      {/* Pilihan Durasi */}
       <div className="flex justify-center gap-2 mt-4">
         {[15, 25, 45].map((mins) => (
           <button
             key={mins}
             type="button"
             onClick={() => selectPreset(mins)}
-            className={`px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${
-              presetMinutes === mins ? "bg-amber-400 text-slate-950" : darkMode ? "bg-[#14192E] text-slate-300 hover:bg-[#242D52]" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-            }`}
+            className={`tactile-press px-3.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer ${presetMinutes === mins ? "bg-amber-400 text-slate-950" : darkMode ? "bg-[#14192E] text-slate-300" : "bg-slate-100 text-slate-600"}`}
           >
             {mins} Menit
           </button>
@@ -53,8 +59,11 @@ export default function FocusTimerPanel({ darkMode }) {
       <div className="flex items-center justify-center gap-3">
         <button
           type="button"
-          onClick={() => setIsRunning((r) => !r)}
-          className="duo-btn flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-500 border-amber-600 text-slate-950 font-display font-bold text-base cursor-pointer"
+          onClick={() => {
+            triggerHaptic("toggle");
+            setIsRunning((r) => !r);
+          }}
+          className="duo-btn flex items-center gap-2 px-6 py-3 rounded-2xl bg-amber-400 border-amber-600 text-slate-950 font-display font-bold text-base cursor-pointer"
         >
           {isRunning ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
           {isRunning ? "Jeda" : "Mulai Fokus"}
@@ -63,10 +72,11 @@ export default function FocusTimerPanel({ darkMode }) {
         <button
           type="button"
           onClick={() => {
+            triggerHaptic("tap");
             setIsRunning(false);
             setSecondsLeft(presetMinutes * 60);
           }}
-          className={`duo-btn p-3.5 rounded-2xl border-2 cursor-pointer ${darkMode ? "bg-[#14192E] border-[#2E3863] text-slate-200 hover:bg-[#242D52]" : "bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200"}`}
+          className={`duo-btn p-3.5 rounded-2xl border-2 cursor-pointer ${darkMode ? "bg-[#14192E] border-[#2E3863] text-slate-200" : "bg-slate-100 border-slate-300 text-slate-700"}`}
           title="Reset Timer"
         >
           <RotateCcw className="w-5 h-5" />

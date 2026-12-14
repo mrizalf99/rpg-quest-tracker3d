@@ -1,0 +1,29 @@
+{
+  "name": "rpg-quest-tracker3d",
+  "short_name": "RPG Quest 3D",
+  "description": "Pelacak Quest, Habit, Skill Tree, dan Analisa Harian bergaya RPG kartun ceria.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#13172B",
+  "theme_color": "#10B981",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

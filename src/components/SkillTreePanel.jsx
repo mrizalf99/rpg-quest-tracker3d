@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
 import { GitBranch, Plus } from "lucide-react";
 import { useState } from "react";
+import { triggerHaptic } from "../utils/haptics";
 
 export default function SkillTreePanel({ skills, darkMode, onAddSkill }) {
   const [showSkillForm, setShowSkillForm] = useState(false);
@@ -14,6 +14,7 @@ export default function SkillTreePanel({ skills, darkMode, onAddSkill }) {
     const cleanName = newName.trim();
     if (!cleanCode || !cleanName) return;
 
+    triggerHaptic("success");
     onAddSkill({
       code: cleanCode,
       name: cleanName,
@@ -28,22 +29,29 @@ export default function SkillTreePanel({ skills, darkMode, onAddSkill }) {
   };
 
   return (
-    <section className={`p-5 transition-colors ${darkMode ? "duo-card-night" : "duo-card"}`}>
-      <div className="flex items-center justify-between mb-4">
+    <section className={`p-4 sm:p-5 transition-colors ${darkMode ? "duo-card-night" : "duo-card"}`}>
+      <div className="flex items-center justify-between mb-3.5">
         <div>
-          <span className="text-xs font-black uppercase tracking-wider text-sky-400">Progression</span>
-          <h2 className={`text-xl font-bold flex items-center gap-2 ${darkMode ? "text-white" : "text-slate-800"}`}>
+          <span className="text-[11px] font-black uppercase tracking-wider text-sky-400">Progression</span>
+          <h2 className={`text-lg sm:text-xl font-bold flex items-center gap-2 ${darkMode ? "text-white" : "text-slate-800"}`}>
             <GitBranch className="w-5 h-5 text-sky-400" /> Skill Tree
           </h2>
         </div>
 
-        <button type="button" onClick={() => setShowSkillForm((v) => !v)} className="duo-btn flex items-center gap-1 px-3.5 py-2 rounded-2xl bg-sky-400 hover:bg-sky-500 border-sky-700 text-slate-950 text-xs font-extrabold cursor-pointer">
+        <button
+          type="button"
+          onClick={() => {
+            triggerHaptic("tap");
+            setShowSkillForm((v) => !v);
+          }}
+          className="duo-btn flex items-center gap-1 px-3.5 py-2 rounded-2xl bg-sky-400 border-sky-700 text-slate-950 text-xs font-extrabold cursor-pointer"
+        >
           <Plus className="w-4 h-4" /> Cabang Baru
         </button>
       </div>
 
       {showSkillForm && (
-        <form onSubmit={handleCreateSkill} className={`mb-4 p-4 rounded-2xl border-2 space-y-2.5 ${darkMode ? "bg-[#14192E] border-sky-500/40" : "bg-slate-50 border-slate-200"}`}>
+        <form onSubmit={handleCreateSkill} className={`mb-4 p-3.5 rounded-2xl border-2 space-y-2.5 ${darkMode ? "bg-[#14192E] border-sky-500/40" : "bg-slate-50 border-slate-200"}`}>
           <div className="grid grid-cols-3 gap-2">
             <input
               type="text"
@@ -75,7 +83,7 @@ export default function SkillTreePanel({ skills, darkMode, onAddSkill }) {
         </form>
       )}
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {skills.map((skill) => {
           const skillLevel = Math.floor(skill.xp / 250) + 1;
           const progress = Math.min(100, Math.round(((skill.xp % 250) / 250) * 100));
@@ -95,7 +103,7 @@ export default function SkillTreePanel({ skills, darkMode, onAddSkill }) {
                 </span>
               </div>
               <div className="w-full h-2.5 bg-slate-400/20 rounded-full overflow-hidden">
-                <motion.div className="h-full rounded-full" style={{ backgroundColor: skill.color }} animate={{ width: `${progress}%` }} transition={{ type: "spring", stiffness: 220, damping: 20 }} />
+                <div className="h-full rounded-full transition-all duration-300" style={{ width: `${progress}%`, backgroundColor: skill.color }} />
               </div>
             </div>
           );

@@ -89,14 +89,4 @@ export const INITIAL_STATE = {
   skills: INITIAL_SKILLS,
   quests: INITIAL_QUESTS,
   habits: INITIAL_HABITS,
-  dailyLog: {
-    date: new Date().toLocaleDateString("id-ID", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-      year: "numeric",
-    }),
-    workedOnToday: "Merombak tampilan rpg-quest-tracker3d ke gaya kartun ceria, latihan kosakata Irodori, dan menjaga rutinitas push-up pagi.",
-    achievedToday: "Menyelesaikan Q-006 (CV ATS-friendly), menyalakan Streak Hari ke-7, dan menyelesaikan 2 dari 4 habit harian.",
-  },
 };

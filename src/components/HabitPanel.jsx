@@ -1,5 +1,6 @@
 import { CheckCircle2, Flame, Plus } from "lucide-react";
 import { useState } from "react";
+import { triggerHaptic } from "../utils/haptics";
 
 export default function HabitPanel({ habits, skills, darkMode, onToggleHabit, onAddHabit }) {
   const [habitTitle, setHabitTitle] = useState("");
@@ -10,6 +11,7 @@ export default function HabitPanel({ habits, skills, darkMode, onToggleHabit, on
   const handleCreateHabit = (e) => {
     e.preventDefault();
     if (!habitTitle.trim()) return;
+    triggerHaptic("success");
     onAddHabit({
       id: `H-${Date.now()}`,
       title: habitTitle.trim(),
@@ -21,11 +23,11 @@ export default function HabitPanel({ habits, skills, darkMode, onToggleHabit, on
   };
 
   return (
-    <section className={`p-5 transition-colors ${darkMode ? "duo-card-night" : "duo-card"}`}>
-      <div className="flex items-center justify-between mb-4">
+    <section className={`p-4 sm:p-5 transition-colors ${darkMode ? "duo-card-night" : "duo-card"}`}>
+      <div className="flex items-center justify-between mb-3.5">
         <div>
-          <span className="text-xs font-black uppercase tracking-wider text-orange-400">Daily Routine</span>
-          <h2 className={`text-xl font-bold flex items-center gap-2 ${darkMode ? "text-white" : "text-slate-800"}`}>
+          <span className="text-[11px] font-black uppercase tracking-wider text-orange-400">Daily Routine</span>
+          <h2 className={`text-lg sm:text-xl font-bold flex items-center gap-2 ${darkMode ? "text-white" : "text-slate-800"}`}>
             <Flame className="w-5 h-5 text-orange-500 fill-amber-400" /> Pelacak Habit
           </h2>
         </div>
@@ -34,7 +36,6 @@ export default function HabitPanel({ habits, skills, darkMode, onToggleHabit, on
         </span>
       </div>
 
-      {/* Form Tambah Habit */}
       <form onSubmit={handleCreateHabit} className="flex gap-2 mb-4">
         <input
           type="text"
@@ -56,24 +57,27 @@ export default function HabitPanel({ habits, skills, darkMode, onToggleHabit, on
             </option>
           ))}
         </select>
-        <button type="submit" className="duo-btn px-4 py-2.5 rounded-xl bg-orange-500 border-orange-700 text-white text-xs font-extrabold cursor-pointer">
+        <button type="submit" className="duo-btn px-3.5 py-2.5 rounded-xl bg-orange-500 border-orange-700 text-white text-xs font-extrabold cursor-pointer">
           <Plus className="w-4 h-4" />
         </button>
       </form>
 
-      <div className="space-y-3">
+      <div className="space-y-2.5">
         {habits.map((habit) => (
           <div
             key={habit.id}
-            onClick={() => onToggleHabit(habit.id)}
-            className={`p-4 rounded-2xl border-2 border-b-4 flex items-center justify-between gap-3 cursor-pointer transition-all ${
+            onClick={() => {
+              triggerHaptic(habit.doneToday ? "tap" : "success");
+              onToggleHabit(habit.id);
+            }}
+            className={`tactile-press p-3.5 rounded-2xl border-2 border-b-4 flex items-center justify-between gap-3 cursor-pointer transition-colors ${
               habit.doneToday
                 ? darkMode
                   ? "bg-amber-950/45 border-amber-400/50"
                   : "bg-amber-50/80 border-amber-300"
                 : darkMode
-                  ? "bg-[#14192E] border-[#2E3863] hover:border-orange-400/60"
-                  : "bg-white border-slate-200 hover:border-orange-300"
+                  ? "bg-[#14192E] border-[#2E3863] active:border-orange-400"
+                  : "bg-white border-slate-200 active:border-orange-300"
             }`}
           >
             <div className="flex items-center gap-3 min-w-0">
